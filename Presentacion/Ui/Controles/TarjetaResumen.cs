@@ -1,9 +1,10 @@
 ﻿namespace SistemaContable.Presentacion.Ui.Controles
 {
-    /// <summary>Tarjeta de indicador: título, monto grande, detalle y franja de color.</summary>
+    /// <summary>Tarjeta de indicador: título, valor grande, detalle y franja de color.</summary>
     public class TarjetaResumen : PanelTarjeta
     {
-        private readonly Color _acento;
+        private Color _acento;
+        private readonly Label _titulo;
         private readonly Label _valor;
         private readonly Label _detalle;
 
@@ -14,7 +15,7 @@
             Anchor = AnchorStyles.Left | AnchorStyles.Right;
             Margin = new Padding(0, 0, 16, 0);
 
-            var lblTitulo = new Label
+            _titulo = new Label
             {
                 Text = titulo,
                 AutoSize = true,
@@ -43,18 +44,28 @@
                 Location = new Point(26, 96)
             };
 
-            Controls.Add(lblTitulo);
+            Controls.Add(_titulo);
             Controls.Add(_valor);
             Controls.Add(_detalle);
         }
 
-        public void MostrarValor(decimal valor, Color? color = null)
+        public void MostrarValor(decimal valor, Color? color = null) => MostrarTexto(Tema.Moneda(valor), color);
+
+        public void MostrarTexto(string texto, Color? color = null)
         {
-            _valor.Text = Tema.Moneda(valor);
+            _valor.Text = texto;
             _valor.ForeColor = color ?? Tema.Texto;
         }
 
         public void MostrarDetalle(string texto) => _detalle.Text = texto;
+
+        public void CambiarTitulo(string titulo) => _titulo.Text = titulo;
+
+        public void CambiarAcento(Color acento)
+        {
+            _acento = acento;
+            Invalidate();
+        }
 
         protected override void OnPaint(PaintEventArgs e)
         {

@@ -102,7 +102,7 @@ namespace SistemaContable.Presentacion.Ui.Controles
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer |
                      ControlStyles.ResizeRedraw | ControlStyles.UserPaint, true);
 
-            Height = 74;
+            Height = 62;
             Margin = new Padding(0, 0, 0, 14);
             Anchor = AnchorStyles.Left | AnchorStyles.Right;
 
