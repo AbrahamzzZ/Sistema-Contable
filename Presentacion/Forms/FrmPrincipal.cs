@@ -4,6 +4,7 @@ using SistemaContable.Presentacion.Ui.Controles;
 using SistemaContable.Presentacion.View;
 using SistemaContable.Presentacion.View.Categorias;
 using SistemaContable.Presentacion.View.Movimientos;
+using SistemaContable.Presentacion.View.Reportes;
 using SistemaContable.Presentacion.View.Usuarios;
 using SistemaContable.Utilities;
 using System.Globalization;
@@ -242,6 +243,7 @@ namespace SistemaContable.Presentacion.Forms
                 Secciones.Categorias => new VistaCategorias(),
                 Secciones.Usuarios => new VistaUsuarios(),
                 Secciones.MiClave => new CambiarClave(),
+                Secciones.Reportes => new VistaReportes(),
                 _ => new Pendiente(_titulos[seccion])
             };
 
